@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>複習筆記版型｜指數與成長率</title>
+<style>
+:root{color-scheme:light;--paper:#fafaf8;--surface:#eeede7;--ink:#23262b;--muted:#53565a;--line:#b1aea4;--fine:#dbd8ce;--signal:#704b20;--bar:#626462;--marker:#f3df92}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#2b2b2b;--surface:#353535;--ink:#efeee9;--muted:#d2d1cb;--line:#99968d;--fine:#686660;--signal:#f0d8a1;--bar:#bab7ac;--marker:#6b5426}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.74 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.22em}
+button,input{font:inherit;color:inherit}
+button{min-height:2.25rem;padding:.26rem .6rem;border:1px solid var(--line);border-radius:4px;background:var(--paper);cursor:pointer}
+button:hover{background:var(--surface)}
+button[hidden]{display:none}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.skip{position:absolute;top:-10rem;left:.5rem}.skip:focus{top:.5rem;background:var(--paper);z-index:4}
+.toolbar{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--fine)}
+.toolbar-inner{max-width:66rem;margin:auto;padding:.45rem 1rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.toolbar-inner>a{font-weight:750;text-decoration:none;margin-inline-end:auto}
+.toolbar button[aria-pressed="true"]{color:var(--signal);background:var(--surface)}
+main{max-width:56rem;padding:clamp(1rem,4vw,3rem);margin:auto}
+header{border-top:3px solid var(--ink);padding:1rem 0 .3rem}
+h1,h2{font-family:"Noto Serif TC","PMingLiU",serif;line-height:1.3;margin:0 0 .45rem}
+h1{font-size:clamp(2rem,5.5vw,3.55rem)}
+h2{font-size:clamp(1.35rem,3vw,1.9rem)}
+h3{margin:.5rem 0}
+.kicker,.source{font-size:.82rem;color:var(--muted);margin:.3rem 0}
+.lead{max-inline-size:39em}
+nav.contents{border-block:1px solid var(--fine);padding:.45rem 0}
+nav.contents a{display:inline-block;margin-right:.7rem;font-size:.88rem}
+section,figure,details{scroll-margin-top:4.5rem}
+section{margin:1.7rem 0}
+.prose>p,.prose>ul,.prose>ol,.figure-note{max-inline-size:38em;text-align:justify;text-align-last:start;text-justify:inter-character}
+mark{background:linear-gradient(transparent 50%,var(--marker) 50% 94%,transparent 94%);color:inherit;font-weight:720;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+figure{border-block:1px solid var(--fine);margin:1rem 0;padding:.7rem 0 .5rem}
+figcaption{font-weight:760;display:flex;gap:.65rem;align-items:baseline}
+.figure-no{font-size:.73rem;color:var(--muted);white-space:nowrap}
+figure svg{display:block;max-inline-size:42rem;inline-size:100%;height:auto;margin:.5rem auto}
+svg text{font-family:inherit;fill:var(--ink);font-size:24px}
+svg .tick{font-size:21px;fill:var(--muted)}
+svg .axis{stroke:var(--line);stroke-width:1.6}
+svg .guide{stroke:var(--fine);stroke-width:1.5}
+svg .bar{fill:var(--bar)}
+svg .key-bar{fill:var(--signal)}
+.figure-note{font-size:.88rem;margin:.45rem 0}
+details{border-block:1px solid var(--fine);padding:.4rem 0;margin:.75rem 0}
+summary{cursor:pointer;font-weight:710;padding:.23rem 0}
+.quote{border-inline-start:2px solid var(--line);background:var(--surface);padding:.45rem .68rem;margin:.7rem 0}
+.quote blockquote{margin:.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+table th,table td{padding:.45rem .5rem;border-bottom:1px solid var(--fine);text-align:start;vertical-align:top}
+table th{background:var(--surface)}
+.table-wrap{overflow:auto}
+math{math-style:normal}
+math[display="block"]{overflow:auto;max-inline-size:100%;padding:.6rem 0}
+dialog{max-block-size:90dvh;inline-size:min(34rem,calc(100% - 1.4rem));overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:.9rem}
+dialog::backdrop{background:#171714ad}
+.dialog-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.5rem}
+#lookup{display:block;width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:.4rem .55rem}
+#results a{display:block;padding:.37rem .2rem;border-bottom:1px solid var(--fine)}
+@media(max-width:500px){main{padding:1rem}svg .tick{font-size:25px}svg text{font-size:26px}}
+@media print{
+ @page{size:A4;margin:15mm 16mm;@bottom-right{content:counter(page) " / " counter(pages);font:9pt sans-serif;color:#444}}
+ :root,:root[data-theme="dark"]{color-scheme:light;--paper:#fff;--surface:#eee;--ink:#171717;--muted:#434343;--line:#8a8a8a;--fine:#cfcfcf;--signal:#3b3b3b;--bar:#777;--marker:#f3df92}
+ body{font-size:10.5pt}main{padding:0;max-width:none}
+ header{padding:.45rem 0 .15rem}h1{font-size:24pt}h2{font-size:15pt}
+ section{margin:.72rem 0}figure{margin:.5rem 0;padding:.45rem 0}details{margin:.4rem 0}
+ .toolbar,.skip,dialog,.screen-only{display:none!important}
+ h1,h2,h3,figcaption,summary{break-after:avoid-page}
+ figure,.quote,tr{break-inside:avoid-page}
+ p,li{orphans:2;widows:2}
+ figure svg{max-height:57mm;max-width:145mm;width:auto}
+ mark{print-color-adjust:exact}
+}
+</style>
+</head>
+<body id="top">
+<a href="#main" class="skip">跳至正文</a>
+<div class="toolbar"><div class="toolbar-inner">
+<a href="#top">指數與成長率</a><button id="search" type="button" hidden>搜尋</button>
+<button id="theme" type="button" aria-pressed="false" hidden>深色模式</button>
+</div></div>
+<main id="main">
+<header><p class="kicker">複習筆記版型｜自製示例</p><h1>漲得比較慢，物價仍可能上升</h1>
+<p class="lead">物價指數從 100 升到 110，再升到 115.5。第二年仍是正成長，漲幅則降到 5%。</p></header>
+
+<figure id="figure-prices">
+<figcaption><span class="figure-no">圖 01</span>通膨率由 10% 降到 5%，物價水準仍升高</figcaption>
+<svg viewBox="0 0 680 282" width="680" height="282" role="img" aria-labelledby="price-title price-desc">
+<title id="price-title">物價水準與通膨率的對照</title>
+<desc id="price-desc">基期指數 100，第一年 110，第二年 115.5。第一年通膨率 10%，第二年 5%。</desc>
+<text class="tick" x="35" y="33">物價指數</text>
+<path class="guide" d="M160 57H630 M160 87H630 M160 117H630"/>
+<path fill="none" stroke="var(--signal)" stroke-width="4" d="M220 117L390 81L560 60"/>
+<g fill="var(--signal)"><circle cx="220" cy="117" r="5"/><circle cx="390" cy="81" r="5"/><circle cx="560" cy="60" r="5"/></g>
+<g text-anchor="middle"><text x="220" y="102">100</text><text x="390" y="66">110</text><text x="560" y="42">115.5</text></g>
+<text class="tick" x="35" y="168">通膨率</text>
+<path class="axis" d="M160 236H630"/>
+<rect class="bar" x="368" y="177" width="44" height="59"/>
+<rect class="key-bar" x="538" y="206.5" width="44" height="29.5"/>
+<g text-anchor="middle"><text x="390" y="164">10%</text><text x="560" y="193">5%</text>
+<text class="tick" x="220" y="270">基期</text><text class="tick" x="390" y="270">第一年</text><text class="tick" x="560" y="270">第二年</text></g>
+</svg>
+<p class="figure-note">兩張小圖共用時間軸。上圖是物價水準，下圖把同一籃子的價格變化換算成年增率。</p>
+<p class="source">資料來源｜為版型自製的示意數字。</p>
+</figure>
+
+<nav class="contents" aria-label="章節目錄"><a href="#formula">公式</a><a href="#question">自測</a><a href="#sources">資料來源</a></nav>
+
+<section class="prose" id="formula" data-keywords="通貨膨脹 通膨 inflation CPI index 年增率">
+<h2>從物價指數算出通膨率</h2>
+<p><strong>通膨率（<span lang="en">inflation rate</span>）</strong>是物價指數相對前一期的百分比變化。<mark>通膨率為正，物價就仍在上升。</mark></p>
+<math display="block" aria-label="第二年通膨率為第二年指數減第一年指數，除以第一年指數，再乘百分之一百，等於百分之五">
+<mrow><mfrac><mrow><mn>115.5</mn><mo>−</mo><mn>110</mn></mrow><mn>110</mn></mfrac><mo>×</mo><mn>100</mn><mo>%</mo><mo>=</mo><mn>5</mn><mo>%</mo></mrow>
+</math>
+<details><summary>展開定義與適用條件</summary>
+<section class="prose" id="conditions" data-keywords="固定籃子 權重 基期">
+<h3>比較同一籃子</h3>
+<p>解讀相鄰期的物價變化時，先確認兩期指數是可比較的同一序列，再以前一期指數為分母。</p>
+</section></details>
+</section>
+
+<section class="prose" id="question">
+<h2>自測</h2>
+<p>物價指數由 110 升到 115.5，這一期物價有下降嗎？</p>
+<details><summary>看答案</summary><p>物價仍在上漲，漲幅為 5%。</p></details>
+</section>
+
+<section class="prose" id="sources">
+<h2>資料來源</h2>
+<p>本頁為自製版型示例。製作正式報告時，把此處改成可查閱的原始講義與投影片位置。</p>
+</section>
+</main>
+
+<dialog id="search-dialog" aria-labelledby="lookup-title">
+<div class="dialog-top"><h2 id="lookup-title">搜尋筆記</h2><button id="close-search" type="button">關閉</button></div>
+<label for="lookup">搜尋標題、公式或術語</label><input id="lookup" type="search">
+<p class="source" id="search-status" role="status"></p><div id="results"></div>
+</dialog>
+<script>
+(() => {
+  const theme = document.getElementById('theme');
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const storageKey = 'lecture-report-theme';
+  let choice;
+  try { choice = localStorage.getItem(storageKey); } catch {}
+  if (choice !== 'dark' && choice !== 'light') choice = null;
+  function applyTheme() {
+    root.dataset.theme = choice || (system.matches ? 'dark' : 'light');
+    theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  }
+  applyTheme();
+  system.addEventListener('change', applyTheme);
+  theme.hidden = false;
+  theme.addEventListener('click', () => {
+    choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(storageKey, choice); } catch {}
+    applyTheme();
+  });
+  const dialog = document.getElementById('search-dialog');
+  const search = document.getElementById('search');
+  const input = document.getElementById('lookup');
+  const results = document.getElementById('results');
+  const status = document.getElementById('search-status');
+  const normalize = str => str.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+  const items = [...document.querySelectorAll('main section[id]')].map(section => ({
+    id: section.id,
+    title: section.querySelector('h2,h3')?.textContent || section.id,
+    data: normalize((section.dataset.keywords || '') + section.textContent)
+  }));
+  function render() {
+    const query = normalize(input.value);
+    const hits = query ? items.filter(item => item.data.includes(query) || normalize(item.title).includes(query)) : items;
+    results.replaceChildren(...hits.slice(0,10).map(item => {
+      const a = document.createElement('a');
+      a.href = '#' + item.id;
+      a.textContent = item.title;
+      return a;
+    }));
+    status.textContent = hits.length ? (query ? '找到 ' + hits.length + ' 個小節' : '') : '找不到相關的小節';
+  }
+  function openSearch() {
+    if (dialog.open) return;
+    input.value = '';
+    render();
+    dialog.showModal();
+    input.focus();
+  }
+  search.hidden = false;
+  search.addEventListener('click', openSearch);
+  input.addEventListener('input', render);
+  document.getElementById('close-search').addEventListener('click', () => dialog.close());
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+  function reveal() {
+    const node = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!node) return;
+    for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === 'DETAILS') parent.open = true;
+    }
+    node.scrollIntoView();
+  }
+  results.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    event.preventDefault();
+    dialog.close();
+    history.pushState(null, '', link.hash);
+    reveal();
+    const section = document.getElementById(link.hash.slice(1));
+    const next = section.querySelector('h2,h3') || section;
+    next.setAttribute('tabindex', '-1');
+    next.focus({preventScroll:true});
+  });
+  addEventListener('hashchange', reveal);
+  if (location.hash) reveal();
+  let opened = [];
+  addEventListener('beforeprint', () => {
+    opened = [...document.querySelectorAll('details:not([open])')];
+    opened.forEach(detail => { detail.open = true; });
+  });
+  addEventListener('afterprint', () => {
+    opened.forEach(detail => { detail.open = false; });
+    opened = [];
+  });
+})();
+</script>
+</body>
+</html>

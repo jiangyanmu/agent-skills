@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lecture Study Report"
+  short_description: "Turn lecture slides into HTML and PDF study reports"
+  default_prompt: "Use $lecture-study-report to turn these lecture slides into a Traditional Chinese study report."
