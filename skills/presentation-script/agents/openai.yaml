@@ -1,0 +1,4 @@
+interface:
+  display_name: "Presentation Script"
+  short_description: "Write a speech script and a stage teleprompter page"
+  default_prompt: "Use $presentation-script to write my part's 逐字稿 and make a teleprompter page."

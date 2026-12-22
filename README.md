@@ -83,6 +83,7 @@ PY
 | Skill | 什麼時候用 | 不要用在 | SKILL.md |
 | --- | --- | --- | --- |
 | `lecture-study-report` | 整理、翻譯 PDF、PPTX 或 Google Drive 課件，做成附來源頁碼的讀書報告（HTML＋A4 PDF）、考前複習講義 | 一般文件摘要、非課程資料 | [原始檔](https://raw.githubusercontent.com/jiangyanmu/agent-skills/main/skills/lecture-study-report/SKILL.md) |
+| `presentation-script` | 寫或修改簡報的口說逐字稿（白話、計時、讀音、Q&A 備答），並做成上台看的提詞頁：一行一句、停頓記號、螢光筆重點、全文／關鍵字、深淺色 | 書面報告、投影片本身的設計 | [原始檔](https://raw.githubusercontent.com/jiangyanmu/agent-skills/main/skills/presentation-script/SKILL.md) |
 | `project-memory` | 替專案建立或整理 AI 的長期記憶：寫一則記憶、整理 MEMORY.md、判斷該寫進記憶、程式、hook 還是 AGENTS.md | 寫給人看的專案文件、README | [原始檔](https://raw.githubusercontent.com/jiangyanmu/agent-skills/main/skills/project-memory/SKILL.md) |
 | `stock-ui-style` | 做或改台股網頁、選股名單、儀表板、研究報告或股價圖：K 線、個股浮窗、紅漲綠跌、深淺主題、標籤與表格 | 非股票類網頁、美股配色（綠漲紅跌） | [原始檔](https://raw.githubusercontent.com/jiangyanmu/agent-skills/main/skills/stock-ui-style/SKILL.md) |
 
