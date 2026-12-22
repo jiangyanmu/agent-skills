@@ -2,15 +2,25 @@
 
 ## Reading order and content
 
-- Use an uncluttered, paper-like title area. Put one conclusion and the primary explanatory diagram near the top. Organize the intermediate layer around chapter takeaways, concept/figure indexes, and examples. Provide full definitions, formulas, exceptions, derivations, and worked solutions in the main reading flow or in clearly labelled expandable notes.
+- Open with the summary sheet: a navy band holding the title, then the conclusion and its figure. Put one conclusion and the primary explanatory diagram near the top. Organize the intermediate layer around chapter takeaways, concept/figure indexes, and examples. Provide full definitions, formulas, exceptions, derivations, and worked solutions in the main reading flow or in clearly labelled expandable notes.
 - Make a searchable glossary for a bilingual or terminology-heavy course. Use Traditional Chinese first, with exact original terms, such as 「奠基（grounding）」, at first relevant mention. Set `lang="en"` on English passages. Use a short block quote for verbatim source excerpts and place the reference beside it. Cite a slide by its real location and use original wording only after checking the source.
-- Give the reader a searchable hint when the title alone is insufficient. A chapter sidebar or mobile menu should reach actual section anchors. Jumping to a result inside folded notes should open those notes and focus the destination. Keep the source link and a human-readable locator together.
+- Give the reader a searchable hint when the title alone is insufficient. Keep the left chapter sidebar (a 目錄 button on narrow screens): collapsible chapters, short numbers such as 1.2, and the current section marked. Every link must reach an actual section anchor. Jumping to a result inside folded notes should open those notes and focus the destination. Keep the source link and a human-readable locator together.
 
 ## Typography and color
 
-- Default to the appearance of a restrained research report. Use a warm near-white paper (`#FAFAF8`), charcoal foreground (`#23262B`), dark gray notes and thin separators. Use a localized serif stack for headings and a clear CJK sans for body copy. Use a single muted accent, limited to what the reader is meant to notice. Respect requested palettes.
+- Default to a rigorous textbook look: a cool gray page (`#F1F3F6`), white sheets, a navy sidebar and title bands (`#1B2B42`, `#1F3A5F`), thin borders and 2px corners. Use one clear CJK sans family for headings and body, separated by size and weight. Avoid large radii, shadows, gradients, emoji and decorative icons. Respect requested palettes.
+- Give each color one meaning and keep it throughout the report. Always pair it with a text label or position.
+
+| Color | Meaning | Template class |
+| --- | --- | --- |
+| Blue | Questions, formulas, table headings, original lines in a figure | `.q`, `.formula`, `.ln` |
+| Yellow | Essential conclusions and common mistakes | `mark`, `.trap` |
+| Green | Answers and worked solutions | `.ans` |
+| Red | The changed line, bar or value in a figure | `.new`, `.key-bar`, `text.key` |
+
+- Make questions and answers impossible to confuse. Put each question in a blue frame with a 題目 tag, and its answer in a separate green frame that starts folded and shows an 答案 tag when open. For English questions, show the complete original first in bold, then the Chinese translation in regular gray.
 - Set a prose reading measure around 32–40 full-width Chinese characters and line-height around 1.65–1.8. Justify Chinese narrative paragraphs by default, using inter-character spacing and a naturally aligned last line. Let tables, labels, headings and formula displays use their own alignment.
-- Use charcoal or neutral gray for dark surfaces and clear off-white type. The default dark treatment has **no blue**. Reserve warm ochre for the lower-half marker under essential conclusions. Use bold for defined terms and a small centered pictogram for an identifiable entity when it helps. A highlight should still be legible on its fill, including in dark mode. Use text, line styles, position or symbols alongside color.
+- Use neutral charcoal for dark surfaces, off-white type, and the lighter blue, yellow, green and red already defined in the template. The color meanings stay the same in both themes. The theme button names the mode it switches to. Use bold for defined terms.
 - Keep decorative borders and labels subdued. Verify the relevant text/background pairs at 4.5:1 or better for regular text, and meaningful control and graphic boundaries at 3:1 where needed. Check small captions and SVG tick labels at mobile sizes. A PDF can preserve restrained highlights or use underline in grayscale.
 
 ## Figures and equations
@@ -21,7 +31,7 @@ Apply the figure-first approach described by [visual-explainer](https://github.c
 | --- | --- |
 | Compare magnitudes or values over time | A bar, line, scatter, or aligned small-multiple chart with units and comparable scales. |
 | Explain a stock changing via flows | A waterfall, timeline, or a linked diagram that labels the additions and subtractions. |
-| Explain an equilibrium change | Use a true coordinate diagram, show old and new lines with different strokes, and directly label the affected intersection or quantity. |
+| Explain an equilibrium change | Use a true coordinate diagram, show the old line as dashed blue and the new line as solid red, and directly label the affected intersection or quantity. |
 | Explain a hierarchy or definition by parts | Use a tree, nested sets, or a diagram with an arrow that indicates the actual relationship. |
 | Compare several definitions or assumptions | Use an accessible table or concise text; put it in the figure index only if the geometry or encoding conveys information. |
 | Explore a variable with an invariant | Use a slider or a stepped SVG when the interaction reveals the invariant. Give each state a short caption and keep a meaningful base view. |
