@@ -68,6 +68,7 @@ h3{font-size:1.1rem;margin:1rem 0 .4rem}
 .zh{font-size:.84rem;font-weight:700;color:var(--muted);border-top:1px solid var(--fine);margin-top:.9rem!important;padding-top:.7rem}
 .source,.figure-note{font-size:.88rem;color:var(--muted);margin:.35rem 0}
 .tag{display:inline-block;font-size:.84rem;font-weight:700;line-height:1.5;padding:.1rem .6rem;border-radius:2px}
+.sheet-top a{color:inherit}
 .sheet-top .tag{background:var(--band-fg);color:var(--band)}
 mark{background:var(--hint-bg);color:var(--hint);font-weight:700;padding:.05em .25em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 section[id],figure,details{scroll-margin-top:4.4rem}
@@ -77,6 +78,8 @@ summary{cursor:pointer;font-weight:700}
 .work{margin-top:1rem}
 .hints{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.2rem;align-items:start}
 .hints>details[open]{grid-column:1/-1}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:2px;padding:.7rem 1.2rem .9rem;margin-bottom:.8rem}
+.card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
 .trap,.fold{background:var(--sheet);border:1px solid var(--line);border-radius:2px;margin-bottom:.8rem}.hints>details{margin:0}
 .trap{border-color:var(--hint-line)}
 :is(.trap,.fold)>summary{padding:.45rem 1rem}
@@ -148,10 +151,9 @@ dialog::backdrop{background:#10151cb3}
 @media screen and (min-width:901px){#menu{display:none}}
 /* 寬螢幕：標題卡固定在左，補充與作答在右 */
 @media screen and (min-width:1400px){main>*{max-width:88rem}
- .view:not(:has(>.work)){max-width:56rem}main:has(.view.on:not(:has(>.work)))>.pager{max-width:56rem}
  .view:has(>.work){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.4rem;align-items:start}
  .js .view:not(.on){display:none}
- .view:has(>.work)>.sheet{position:sticky;top:4.4rem;max-height:calc(100dvh - 5.4rem);overflow-y:auto}.work{margin-top:0}}
+ .view:has(>.work)>.sheet{position:sticky;top:var(--stick,4.4rem)}.work{margin-top:0}}
 @media screen and (max-width:900px){.layout{display:block}#side{position:static;height:auto}
  .js #side{display:none;position:fixed;inset:3.4rem 0 0;z-index:1}.js body.menu #side{display:block}body.menu{overflow:hidden}}
 @media screen and (max-width:600px){main{padding:1rem .8rem 2rem}.toolbar{padding:0 .8rem;gap:.4rem}.toolbar button{padding:.2rem .65rem}
@@ -159,6 +161,13 @@ dialog::backdrop{background:#10151cb3}
  .hints{grid-template-columns:1fr}.sheet-top,.sheet-body{padding-inline:1rem}.subs>li{padding-left:2rem}.keys{display:none}
  th,td{padding:.35rem .45rem}svg .tick{font-size:25px}svg text{font-size:26px}}
 @media(hover:none){.keys{display:none}}
+/* 固定版面：按鈕列貼在畫面底部，捲軸出現與否都不影響寬度 */
+.pager button{width:7.2rem;padding-inline:0!important}
+@media screen{html{scrollbar-gutter:stable;scroll-padding-bottom:4.6rem}main{padding-bottom:5.6rem}.view[id]{scroll-margin-top:100vh}
+ main>.pager{position:fixed;left:15.5rem;right:0;bottom:0;max-width:none;margin:0;height:3.6rem;background:var(--sheet);border-top:1px solid var(--fine);padding-inline:max(clamp(1rem,3vw,2.6rem),(100% - 15.5rem - 56rem)/2)}}
+@media screen and (min-width:1400px){main>.pager{padding-inline:max(clamp(1rem,3vw,2.6rem),(100% - 15.5rem - 88rem)/2)}}
+@media screen and (max-width:900px){main>.pager{left:0;padding-inline:max(clamp(1rem,3vw,2.6rem),(100% - 56rem)/2)}}
+@media screen and (max-width:600px){main{padding-bottom:5rem}main>.pager{padding-inline:.8rem}}
 @media print{
  @page{size:A4;margin:15mm 16mm;@bottom-right{content:counter(page) " / " counter(pages);font:9pt sans-serif;color:#444}}
  :root,:root[data-theme="dark"]{color-scheme:light;--paper:#fff;--sheet:#fff;--ink:#171717;--muted:#434343;--line:#8a8a8a;--fine:#cfcfcf;--q:#1d4f91;--q-bg:#f0f4fa;--hint:#5c3c00;--hint-bg:#faf0d0;--hint-line:#b8954a;--ans:#17693f;--ans-bg:#eef8f1;--shift:#b02a15;--band:#1f3a5f;--band-fg:#fff}
@@ -193,11 +202,13 @@ dialog::backdrop{background:#10151cb3}
 <a class="plain" href="#sources">資料來源</a>
 </nav>
 <main id="main" tabindex="-1">
-<!-- 每一節是一個 .view：.sheet 放標題與核心內容，需要補充或作答時再加 .work -->
+<!-- 每一節是一個 .view：.sheet 放標題與核心內容，圖表、補充與作答放 .work；每一節都要有這兩塊，換節時版面才不會跳動 -->
 <section class="view" id="summary" tabindex="-1">
 <div class="sheet"><div class="sheet-top"><p class="meta"><span class="tag">重點摘要</span><span>複習筆記版型，自製示例</span></p><h1>漲得比較慢，物價仍可能上升</h1></div>
 <div class="sheet-body">
 <p>物價指數從 100 升到 110，再升到 115.5。<mark>第二年仍是正成長</mark>，漲幅則降到 5%。</p>
+</div></div>
+<div class="work"><div class="card">
 <figure id="figure-prices">
 <figcaption><span class="figure-no">圖 01</span>通膨率由 10% 降到 5%，物價水準仍升高</figcaption>
 <svg viewBox="0 0 680 282" width="680" height="282" role="img" aria-labelledby="price-title price-desc">
@@ -264,7 +275,8 @@ dialog::backdrop{background:#10151cb3}
 
 <section class="view prose" id="sources" tabindex="-1">
 <div class="sheet"><div class="sheet-top"><p class="meta"><span class="tag">附錄</span></p><h2>資料來源</h2></div>
-<div class="sheet-body"><p>本頁為自製版型示例。製作正式報告時，把此處改成可查閱的原始講義與投影片位置。</p></div></div>
+<div class="sheet-body"><p>這份報告用到的講義與頁碼。</p></div></div>
+<div class="work"><div class="card"><p>本頁為自製版型示例。製作正式報告時，把此處改成可查閱的原始講義與投影片位置。</p></div></div>
 </section>
 <div class="pager" hidden><button id="prev" type="button">← 上一節</button><span class="keys"><kbd>←</kbd> <kbd>→</kbd> 換節　<kbd>Ctrl</kbd> <kbd>K</kbd> 搜尋</span><button id="next" type="button">下一節 →</button></div>
 </main></div>
@@ -307,6 +319,11 @@ dialog::backdrop{background:#10151cb3}
     document.body.classList.toggle('menu', open);
     menu.setAttribute('aria-expanded', String(open));
   }
+  // 標題卡比視窗高時，讓它的底部停在按鈕列上方，右側捲動時仍看得到
+  function stick() {
+    const sheet = views[index]?.querySelector(':scope > .sheet');
+    sheet?.style.setProperty('--stick', Math.min(70, innerHeight - sheet.offsetHeight - 76) + 'px');
+  }
   function go(step) { if (views[index + step]) location.hash = views[index + step].id; }
   function reveal() {
     const node = document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -326,6 +343,7 @@ dialog::backdrop{background:#10151cb3}
       link.scrollIntoView({ block: 'nearest' });
     }
     toggleMenu(false);
+    stick();
     for (let parent = node; parent && parent !== view; parent = parent.parentElement) {
       if (parent.tagName === 'DETAILS') parent.open = true;
     }
@@ -338,6 +356,8 @@ dialog::backdrop{background:#10151cb3}
   prev.addEventListener('click', () => go(-1));
   nextButton.addEventListener('click', () => go(1));
   addEventListener('hashchange', reveal);
+  ['resize', 'load'].forEach(name => addEventListener(name, stick));
+  document.addEventListener('toggle', stick, true);
   reveal();
   const dialog = document.getElementById('search-dialog');
   const search = document.getElementById('search');
