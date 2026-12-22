@@ -2,9 +2,9 @@
 
 ## Reading order and content
 
-- Open with the summary sheet: a navy band holding the title, then the conclusion and its figure. Put one conclusion and the primary explanatory diagram near the top. Organize the intermediate layer around chapter takeaways, concept/figure indexes, and examples. Provide full definitions, formulas, exceptions, derivations, and worked solutions in the main reading flow or in clearly labelled expandable notes.
+- Use the same layout as a practice book: one section per screen, each a `.view` with a `.sheet` whose navy band holds a tag, the location and the title. Open with the summary sheet. Put one conclusion and the primary explanatory diagram near the top. Organize the intermediate layer around chapter takeaways, concept/figure indexes, and examples. Provide full definitions, formulas, exceptions, derivations, and worked solutions in the main reading flow or in clearly labelled expandable notes.
 - Make a searchable glossary for a bilingual or terminology-heavy course. Use Traditional Chinese first, with exact original terms, such as 「奠基（grounding）」, at first relevant mention. Set `lang="en"` on English passages. Use a short block quote for verbatim source excerpts and place the reference beside it. Cite a slide by its real location and use original wording only after checking the source.
-- Give the reader a searchable hint when the title alone is insufficient. Keep the left chapter sidebar (a 目錄 button on narrow screens): collapsible chapters, short numbers such as 1.2, and the current section marked. Every link must reach an actual section anchor. Jumping to a result inside folded notes should open those notes and focus the destination. Keep the source link and a human-readable locator together.
+- Give the reader a searchable hint when the title alone is insufficient. Keep the left chapter sidebar (a 目錄 button on narrow screens): collapsible chapters, short numbers such as 1.2, and the current section marked, with a short English subtitle for bilingual courses. Keep the 上一節／下一節 buttons and arrow keys. Every link must reach an actual section anchor. Jumping to a result inside folded notes should open those notes and focus the destination. Keep the source link and a human-readable locator together.
 
 ## Typography and color
 
@@ -13,12 +13,13 @@
 
 | Color | Meaning | Template class |
 | --- | --- | --- |
-| Blue | Questions, formulas, table headings, original lines in a figure | `.q`, `.formula`, `.ln` |
+| Blue | Questions, formulas, table headings, original lines in a figure | `.sheet`, `.formula`, `.ln` |
 | Yellow | Essential conclusions and common mistakes | `mark`, `.trap` |
 | Green | Answers and worked solutions | `.ans` |
 | Red | The changed line, bar or value in a figure | `.new`, `.key-bar`, `text.key` |
 
-- Make questions and answers impossible to confuse. Put each question in a blue frame with a 題目 tag, and its answer in a separate green frame that starts folded and shows an 答案 tag when open. For English questions, show the complete original first in bold, then the Chinese translation in regular gray.
+- Make questions and answers impossible to confuse. Put each question in a `.sheet` with a 題目 tag. List sub-questions in `.subs`, each with its own green `.ans` frame that starts folded and shows an 答案 tag when open. Place optional hints side by side in `.hints`. For English questions, show the complete original first in bold, then the Chinese translation in regular gray.
+- Keep the title, core explanation, figure and formula in `.sheet`. Put definitions, derivations, common mistakes and answers in an optional `.work` block after it. On wide screens the sheet stays on the left while `.work` scrolls on the right; narrow screens stack them. Leave definitions needed for understanding open (`.fold open`).
 - Set a prose reading measure around 32–40 full-width Chinese characters and line-height around 1.65–1.8. Justify Chinese narrative paragraphs by default, using inter-character spacing and a naturally aligned last line. Let tables, labels, headings and formula displays use their own alignment.
 - Use neutral charcoal for dark surfaces, off-white type, and the lighter blue, yellow, green and red already defined in the template. The color meanings stay the same in both themes. The theme button names the mode it switches to. Use bold for defined terms.
 - Keep decorative borders and labels subdued. Verify the relevant text/background pairs at 4.5:1 or better for regular text, and meaningful control and graphic boundaries at 3:1 where needed. Check small captions and SVG tick labels at mobile sizes. A PDF can preserve restrained highlights or use underline in grayscale.
@@ -45,4 +46,4 @@ Apply the figure-first approach described by [visual-explainer](https://github.c
 - Keep HTML local and self-contained. Embed styles, SVG, and script. Use font fallbacks. Avoid reliance on CDN assets for essential content. Source links may point to the original document while the report itself works offline.
 - Prefer direct local PDF page links such as `./source.pdf#page=12` only when page mapping is verified. Drive web previews may ignore fragments. Use an ordinary source link and a label such as “模態邏輯組 · Accessibility” when that is more reliable.
 - Use `python scripts/print_pdf.py report.html --output report.pdf` from an appropriate path. The Chromium-based helper searches common browser installations and supports `--browser`. Use a browser print workflow if Chromium cannot run. Do not bypass the operating environment's permission limits.
-- The starter's print stylesheet uses light backgrounds and A4 page numbers. Its before-print handler opens details and restores them after printing. Provide captions for static versions of interactive figures. Inspect for clipped labels or fractions, headings separated from their first paragraph, missing answer blocks, and blank or almost-empty pages. The PDF and HTML should use the same source data. Do not recreate the PDF from a stale draft.
+- The starter prints every section, including those hidden on screen. Its print stylesheet uses light backgrounds and A4 page numbers. Its before-print handler opens details and restores them after printing. Provide captions for static versions of interactive figures. Inspect for clipped labels or fractions, headings separated from their first paragraph, missing answer blocks, and blank or almost-empty pages. The PDF and HTML should use the same source data. Do not recreate the PDF from a stale draft.
