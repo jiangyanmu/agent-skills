@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>股票名單範例（假資料）</title>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root[data-theme=dark]{--bg:#0b1016;--surface:#111a23;--fg:#e0e8ef;--muted:#8293a3;--line:#263340;--hover:#23313c;--accent:#eeb93d;--code:#66bedf;--up:#f48782;--down:#7dca9a;--backdrop:rgba(3,6,10,.6)}
+:root[data-theme=light]{--bg:#f3f6f8;--surface:#fff;--fg:#243746;--muted:#657b8b;--line:#d7e0e7;--hover:#e6edf2;--accent:#8b6513;--code:#247c9e;--up:#b84540;--down:#317e52;--backdrop:rgba(20,35,45,.3)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 'Noto Sans TC',system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line)}header h1{font-size:16px;margin:0;flex:1}
+.theme-btn{position:relative;width:34px;height:34px;display:inline-grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+.theme-btn:hover{background:var(--hover);color:var(--fg)}.theme-btn:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme-btn svg{grid-area:1/1;width:18px;height:18px;transition:transform .2s,opacity .2s}
+.theme-btn .sun{opacity:0;transform:rotate(-90deg) scale(.6)}[data-theme=dark] .theme-btn .sun{opacity:1;transform:none}[data-theme=dark] .theme-btn .moon{opacity:0;transform:rotate(90deg) scale(.6)}
+@media(prefers-reduced-motion:reduce){.theme-btn svg{transition:none}}
+main{padding:16px 20px;max-width:1100px}.note{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;background:var(--surface)}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-weight:500;cursor:pointer;user-select:none}th[aria-sort=ascending]::after{content:" ▲"}th[aria-sort=descending]::after{content:" ▼"}
+td.num,th.num{text-align:right;font-family:'DM Mono',Consolas,monospace}tbody tr{cursor:pointer}tbody tr:hover{background:var(--hover)}
+.code{color:var(--code);font-family:'DM Mono',Consolas,monospace}.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
+.tag{display:inline-flex;gap:4px;align-items:baseline;border:1px solid var(--line);border-radius:3px;padding:0 6px;margin-right:4px;font-size:12px}
+.tag b{font-weight:600}.tag span{color:var(--muted)}.tag.official{border-color:var(--accent)}.tag.est{border-style:dashed}
+.dlg{position:fixed;inset:0;display:none;place-items:center;background:var(--backdrop)}.dlg.open{display:grid}
+.box{width:min(1000px,96vw);height:min(620px,92vh);background:var(--surface);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:1fr 180px;grid-template-rows:auto 1fr auto}
+.box .top{grid-column:1/-1;display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}.box .top h2{font-size:15px;margin:0;flex:1}
+.rng button,.close{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 8px;cursor:pointer;min-height:28px}.rng button[aria-pressed=true]{color:var(--fg);border-color:var(--accent)}
+#chart{min-height:0}.side{overflow:auto;border-left:1px solid var(--line)}.side div{padding:6px 10px;cursor:pointer}.side div[aria-selected=true]{background:var(--hover)}
+.box .foot{grid-column:1/-1;padding:4px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:640px){.box{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto}.side{display:flex;border:0;border-top:1px solid var(--line);overflow-x:auto}.side div{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><h1>股票名單範例</h1><span class="note">假資料，僅示範版面</span>
+<button class="theme-btn" id="theme" aria-label="切換深淺色">
+<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button></header>
+<main>
+<p class="note">點任一列開 K 線；浮窗內可用滾輪、上下鍵或右側名單切換，Esc 關閉。</p>
+<table><thead><tr><th data-k="code">代號</th><th data-k="name">名稱</th><th class="num" data-k="close">收盤</th><th class="num" data-k="chg">漲跌幅</th><th>標籤</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">資料來源：範例產生器｜資料截止：<span id="asof"></span></p>
+</main>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><div class="box">
+<div class="top"><h2 id="dlgTitle"></h2><span class="rng" id="rng"></span><button class="close" id="close" aria-label="關閉">✕</button></div>
+<div id="chart"></div><div class="side" id="side" role="listbox"></div>
+<div class="foot" id="foot"></div></div></div>
+<script>
+// ponytail: 假資料產生器，換成真實 API 時改 loadBars()
+const STOCKS=[['1001','範例電子',[['A','官方'],['B','推估']]],['1002','示範材料',[['A','官方']]],['1003','測試光電',[]],['1004','樣本航運',[['C','推估']]],['1005','虛構金控',[]],['1006','假想半導體',[['A','官方'],['C','推估']]]];
+function rand(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647}
+function makeBars(code){const r=rand(+code),out=[];let p=50+r()*100,d=new Date(Date.UTC(2025,0,2));
+ while(out.length<300){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w===0||w===6)continue;
+  const o=p,c=Math.max(5,o*(1+(r()-.5)*.06)),h=Math.max(o,c)*(1+r()*.02),l=Math.min(o,c)*(1-r()*.02);
+  out.push({time:d.toISOString().slice(0,10),open:+o.toFixed(2),high:+h.toFixed(2),low:+l.toFixed(2),close:+c.toFixed(2),volume:Math.round(500+r()*3000)});p=c}
+ return out}
+const cache={};let seq=0;
+async function loadBars(code){return cache[code]??=makeBars(code)}
+const rows=STOCKS.map(([code,name,tags])=>{const b=makeBars(code),z=b.at(-1),y=b.at(-2);return{code,name,tags,close:z.close,chg:(z.close/y.close-1)*100,asof:z.time}});
+const pad=n=>String(n).padStart(2,'0'),ymd=t=>{const[y,m,d]=(typeof t==='string'?t:`${t.year}-${t.month}-${t.day}`).split('-').map(Number);return`${y}/${pad(m)}/${pad(d)}`};
+const tick=(t,type)=>{const[y,m,d]=(typeof t==='string'?t:`${t.year}-${t.month}-${t.day}`).split('-').map(Number);return type===0?String(y):type===1?`${y}/${pad(m)}`:`${m}/${d}`};
+const cls=v=>v>0?'up':v<0?'down':'flat',fmt=v=>v==null||Number.isNaN(v)?'—':v.toFixed(2);
+document.getElementById('asof').textContent=ymd(rows[0].asof);
+let order=rows.slice(),sortK=null,sortDir=1;
+function renderTable(){document.getElementById('rows').innerHTML=order.map((r,i)=>`<tr data-i="${i}" tabindex="0"><td class="code">${r.code}</td><td>${r.name}</td><td class="num">${fmt(r.close)}</td><td class="num ${cls(r.chg)}">${r.chg>0?'+':''}${fmt(r.chg)}%</td><td>${r.tags.map(([k,s])=>`<span class="tag ${s==='官方'?'official':'est'}"><b>${k}</b><span>${s}</span></span>`).join('')}</td></tr>`).join('')}
+document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortK===k?-sortDir:1;sortK=k;
+ order.sort((a,b)=>(a[k]>b[k]?1:a[k]<b[k]?-1:0)*sortDir);document.querySelectorAll('th').forEach(x=>x.removeAttribute('aria-sort'));th.setAttribute('aria-sort',sortDir>0?'ascending':'descending');renderTable()});
+renderTable();
+const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let chart,candle,vol,ma20,ma60,cur=0,range=60,lastFocus=null,scrollY0=0;
+const RANGES=[['1月',21],['3月',60],['半年',125],['1年',250]];
+document.getElementById('rng').innerHTML=RANGES.map(([t,n])=>`<button data-n="${n}" aria-pressed="${n===range}">${t}</button>`).join('');
+document.getElementById('rng').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;range=n;document.querySelectorAll('#rng button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));fitRange()};
+function themeChart(){if(!chart)return;const up=tok('--up'),down=tok('--down');
+ chart.applyOptions({layout:{background:{color:tok('--surface')},textColor:tok('--muted')},grid:{vertLines:{color:tok('--line')},horzLines:{color:tok('--line')}},rightPriceScale:{borderColor:tok('--line')},timeScale:{borderColor:tok('--line')}});
+ candle.applyOptions({upColor:up,downColor:down,borderUpColor:up,borderDownColor:down,wickUpColor:up,wickDownColor:down});ma20.applyOptions({color:tok('--accent')});ma60.applyOptions({color:tok('--code')});
+ if(candle.data().length)drawVol(candle.data())}
+function ensureChart(){if(chart)return;const L=LightweightCharts;
+ chart=L.createChart(document.getElementById('chart'),{autoSize:true,localization:{locale:'zh-TW',dateFormat:'yyyy/MM/dd',timeFormatter:ymd},timeScale:{tickMarkFormatter:tick}});
+ candle=chart.addSeries(L.CandlestickSeries,{priceLineVisible:false});
+ ma20=chart.addSeries(L.LineSeries,{lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+ ma60=chart.addSeries(L.LineSeries,{lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+ vol=chart.addSeries(L.HistogramSeries,{priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
+ chart.priceScale('vol').applyOptions({scaleMargins:{top:.8,bottom:0}});candle.priceScale().applyOptions({scaleMargins:{top:.05,bottom:.25}});
+ chart.subscribeCrosshairMove(p=>{const b=p.time&&p.seriesData.get(candle);const v=p.time&&p.seriesData.get(vol);
+  document.getElementById('foot').textContent=b?`${ymd(p.time)}　開 ${fmt(b.open)}　高 ${fmt(b.high)}　低 ${fmt(b.low)}　收 ${fmt(b.close)}　量 ${v?v.value.toLocaleString():'—'} 張`:footDefault});
+ themeChart()}
+let footDefault='';
+const ma=(b,n)=>b.slice(n-1).map((x,i)=>({time:x.time,value:b.slice(i,i+n).reduce((s,y)=>s+y.close,0)/n}));
+function drawVol(b){const up=tok('--up'),down=tok('--down');vol.setData(b.map((x,i)=>({time:x.time,value:x.volume,color:(x.close>=(b[i-1]?.close??x.open)?up:down)+'99'})))}
+function fitRange(){const n=candle.data().length;chart.timeScale().setVisibleLogicalRange({from:n-range,to:n})}
+async function show(i){cur=(i+order.length)%order.length;const r=order[cur],my=++seq;
+ document.getElementById('dlgTitle').innerHTML=`<span class="code">${r.code}</span> ${r.name}`;
+ document.querySelectorAll('#side div').forEach((d,k)=>{d.setAttribute('aria-selected',k===cur);if(k===cur)d.scrollIntoView({block:'nearest'})});
+ const b=await loadBars(r.code);if(my!==seq)return; // 舊請求晚回來就丟掉
+ ensureChart();candle.setData(b.map(({volume,...x})=>x));drawVol(b);ma20.setData(ma(b,20));ma60.setData(ma(b,60));fitRange();
+ footDefault=`資料來源：範例產生器｜資料截止 ${ymd(b.at(-1).time)}｜均線 MA20、MA60`;document.getElementById('foot').textContent=footDefault}
+const dlg=document.getElementById('dlg');
+function openDlg(i){lastFocus=document.activeElement;scrollY0=scrollY;document.body.style.overflow='hidden';
+ document.getElementById('side').innerHTML=order.map(r=>`<div role="option"><span class="code">${r.code}</span> ${r.name}</div>`).join('');
+ dlg.classList.add('open');document.getElementById('close').focus();show(i)}
+function closeDlg(){dlg.classList.remove('open');document.body.style.overflow='';scrollTo(0,scrollY0);lastFocus?.focus()}
+document.getElementById('rows').onclick=e=>{const tr=e.target.closest('tr');if(tr)openDlg(+tr.dataset.i)};
+document.getElementById('rows').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.i)openDlg(+e.target.dataset.i)};
+document.getElementById('side').onclick=e=>{const d=e.target.closest('[role=option]');if(d)show([...d.parentNode.children].indexOf(d))};
+document.getElementById('side').onwheel=e=>{e.preventDefault();show(cur+(e.deltaY>0?1:-1))};
+document.getElementById('close').onclick=closeDlg;dlg.onclick=e=>{if(e.target===dlg)closeDlg()};
+addEventListener('keydown',e=>{if(!dlg.classList.contains('open'))return;if(e.key==='Escape')closeDlg();if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();show(cur+(e.key==='ArrowDown'?1:-1))}});
+// 深淺切換：存 localStorage，第一次跟隨系統；整頁交叉淡入淡出，減少動態效果時直接切
+const root=document.documentElement,saved=localStorage.getItem('theme');
+root.dataset.theme=saved||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+const swap=f=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches?document.startViewTransition(f):f();
+document.getElementById('theme').onclick=()=>swap(()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('theme',root.dataset.theme);themeChart()});
+</script>
+</body>
+</html>

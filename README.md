@@ -13,6 +13,8 @@
 | Skill | 什麼時候用 | 入口 |
 | --- | --- | --- |
 | `lecture-study-report` | 整理或翻譯 PDF、PPTX、Google Drive 課件，保留觀念、公式、原文線索與來源定位。 | [SKILL.md](skills/lecture-study-report/SKILL.md) |
+| `project-memory` | 替專案建立或整理 AI 的長期記憶：一則一事的記憶檔、依情境分組的 MEMORY.md 索引，判斷該寫進記憶、程式、hook 還是 AGENTS.md。 | [SKILL.md](skills/project-memory/SKILL.md) |
+| `stock-ui-style` | 做台股網頁、名單、儀表板或研究報告時的呈現慣例：K 線、個股浮窗、紅漲綠跌、深淺主題、標籤與表格。 | [SKILL.md](skills/stock-ui-style/SKILL.md) |
 
 ## 遠端讀取方式
 
