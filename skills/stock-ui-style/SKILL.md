@@ -16,12 +16,12 @@ description: Design conventions for Taiwan-stock web pages and HTML reports — 
 - **台股紅漲綠跌**：漲用 `--up`（紅）、跌用 `--down`（綠），K 線、漲跌幅、成交量柱都一致。不要套美股的綠漲紅跌。
 - **顏色一律用 CSS 變數**（`--bg`、`--fg`、`--muted`、`--line`、`--accent`、`--up`、`--down`…），不在元件或圖表裡寫死色碼。深色、淺色各一組變數，用 `<html data-theme="dark|light">` 切換。
 - **圖表顏色從 CSS 變數讀**（`getComputedStyle`），切換主題時重畫或 `applyOptions`，不然圖會停在舊主題。
-- **深淺切換全站只用一個共用元件**：一顆 34px 圖示鈕，太陽／月亮旋轉淡入淡出約 0.2 秒；整頁顏色用 View Transitions 交叉淡入淡出；使用者開了「減少動態效果」就直接切換。選擇存 `localStorage`，第一次跟隨系統。各頁不要自己另做按鈕。
+- **深淺切換全站只用一個共用元件**（寫一次、各頁引用，做法見 [assets/demo.html](assets/demo.html) 的 `.theme-btn` 與 `swap`）：一顆 34px 圖示鈕，太陽／月亮旋轉淡入淡出約 0.2 秒；整頁顏色用 View Transitions 交叉淡入淡出；使用者開了「減少動態效果」就直接切換。選擇存 `localStorage`，第一次跟隨系統。各頁不要自己另做按鈕。
 - **驗收要深、淺兩種模式都截圖**，淺色模式最常漏看對比不足和寫死的顏色。
 
 ## 股價 K 線
 
-- 用 **TradingView Lightweight Charts**（v5，CDN 載入即可）。
+- 用 **TradingView Lightweight Charts** v5，固定版本從 CDN 載入：`https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js`。
 - 日 K 搭配**成交量**柱與 **20、60 日均線**；預設顯示**近 3 個月**（約 60 個交易日），提供近 1 月、3 月、半年、1 年切換。
 - 可拖曳、縮放，十字線顯示當天的日期與開高低收量。
 - **日期一律 YYYY/MM/DD**：十字線標籤、數值列、圖下表格都一樣；座標軸刻度可縮成「YYYY/MM」「M/D」，不要出現英文月份縮寫。
