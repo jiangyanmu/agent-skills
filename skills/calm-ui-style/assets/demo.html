@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calm UI 範例（假資料）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&amp;family=Space+Grotesk:wght@400..700&amp;display=swap">
+<style>
+/* 色票開始：和 SKILL.md 的色票相同，改數值時兩邊一起改 */
+:root{
+  color-scheme:light;
+  --bg:#f4f4f6; --surface:#fff; --inset:#f1f2f6; --line:#dddde5; --edge:#85868f;
+  --text:#1d1d24; --muted:#62636e;
+  --accent:#364ba8; --accent-fill:#e9ecfa; --on-accent:#fff;
+  --teal:#135953; --teal-fill:#dcefe9;
+  --clay:#874522; --clay-fill:#f6e4d8;
+  --violet:#63508f; --violet-fill:#eee8f8;
+  --good:#216247; --warn:#805017; --danger:#a13244;
+  --glass:#f9f9fbd9; --shadow:0 1px 2px #22274a0a,0 18px 65px #22274a0c;
+  --ui:Huninn,'PingFang TC','Microsoft JhengHei',system-ui,sans-serif;
+  --display:'Space Grotesk',Huninn,'PingFang TC','Microsoft JhengHei',sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#111217; --surface:#1b1d25; --inset:#15161d; --line:#373945; --edge:#7c7e8c;
+  --text:#f5f5fa; --muted:#aeafbe;
+  --accent:#b7c3ff; --accent-fill:#292f4a; --on-accent:#1a2150;
+  --teal:#a5e8da; --teal-fill:#1d3836;
+  --clay:#ffbd96; --clay-fill:#412e27;
+  --violet:#d3c1ff; --violet-fill:#352b48;
+  --good:#a2d8ba; --warn:#f0cb8e; --danger:#ffb1c0;
+  --glass:#15161de6; --shadow:0 1px 2px #0004,0 18px 65px #0003;
+}
+/* 色票結束 */
+
+/* 元件只認 --tone 和 --fill；哪個類別用哪個顏色寫在資料裡 */
+[data-tone=accent]{--tone:var(--accent);--fill:var(--accent-fill)}
+[data-tone=teal]{--tone:var(--teal);--fill:var(--teal-fill)}
+[data-tone=clay]{--tone:var(--clay);--fill:var(--clay-fill)}
+[data-tone=violet]{--tone:var(--violet);--fill:var(--violet-fill)}
+
+/* 基礎：Huninn 只有一種粗細，層級靠字級和顏色，不加粗 */
+*{box-sizing:border-box}
+h1,h2,h3,p,ol,ul{margin:0;padding:0;font-weight:400}ol,ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 背景：兩團很淡的色暈，寬螢幕兩側再加緩慢外擴的弧線 */
+body{margin:0;min-height:100dvh;position:relative;isolation:isolate;font:16px/1.6 var(--ui);color:var(--text);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(ellipse at 8% 9rem,var(--violet-fill),transparent 29rem) no-repeat,radial-gradient(ellipse at 94% 24rem,var(--teal-fill),transparent 28rem) no-repeat,var(--bg)}
+@property --ring{syntax:'<length>';inherits:false;initial-value:0px}
+@media(min-width:76rem){body::before{content:'';position:fixed;inset:76px 0 0;z-index:-1;pointer-events:none;
+  background:repeating-radial-gradient(ellipse 15rem 10rem at -5rem 15rem,transparent var(--ring) calc(var(--ring) + 27px),color-mix(in srgb,var(--violet) 13%,transparent) calc(var(--ring) + 28px) calc(var(--ring) + 29px),transparent calc(var(--ring) + 30px) calc(var(--ring) + 54px)) left top/14rem 31rem no-repeat,
+  repeating-radial-gradient(ellipse 16rem 11rem at calc(100% + 5rem) 24rem,transparent var(--ring) calc(var(--ring) + 27px),color-mix(in srgb,var(--teal) 14%,transparent) calc(var(--ring) + 28px) calc(var(--ring) + 29px),transparent calc(var(--ring) + 30px) calc(var(--ring) + 54px)) right top/14rem 36rem no-repeat;
+  mask-image:linear-gradient(90deg,#000,transparent 20% 80%,#000)}}
+
+/* 頁首 */
+body>header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:saturate(150%) blur(20px);backdrop-filter:saturate(150%) blur(20px)}
+.bar,main{max-width:1112px;margin-inline:auto;padding-inline:44px}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:20px}.logo svg{width:26px;height:26px;color:var(--accent)}
+.icon{display:grid;place-items:center;width:44px;height:44px;border-radius:99px;color:var(--muted);transition:background-color .12s,color .12s}.icon:hover{background:var(--inset);color:var(--text)}.icon svg{width:22px;height:22px}
+
+/* 標題列：檢視切換固定在右側，圖示加短標籤 */
+main{padding-block:44px 64px}
+.intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px}
+.intro p{color:var(--muted);font-size:14px}h1{margin-top:4px;font-size:clamp(34px,5vw,56px);line-height:1.2;letter-spacing:.035em}
+.tabs{display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--inset)}
+.tabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px 0 14px;border-radius:99px;color:var(--muted);font-size:15px;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.tabs svg{width:20px;height:20px}.tabs button:hover{color:var(--text)}
+.tabs [aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px #22274a26}[data-theme=dark] .tabs [aria-pressed=true]{background:var(--accent-fill)}
+
+/* 主面板：左欄總覽、右欄細節 */
+.panel{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,4vw,52px);margin-top:24px;padding:clamp(18px,3vw,32px);border:1px solid var(--line);border-radius:32px;
+  background:radial-gradient(ellipse at 14% 26%,color-mix(in srgb,var(--accent-fill) 48%,transparent),transparent 52%),var(--surface);box-shadow:var(--shadow)}
+.panel.even{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
+
+/* 大圓環：每件事一段，中間只放一個數字 */
+.side{position:sticky;top:100px;align-self:start;display:grid;gap:20px}
+.dial{position:relative}.dial svg{display:block;width:100%;height:auto}
+.ticks{stroke:var(--violet);stroke-width:3;stroke-dasharray:.22 .78;stroke-linecap:butt;opacity:.38;transform-box:fill-box;transform-origin:center}
+.seg{stroke:var(--line);stroke-width:7}.seg.now{stroke:color-mix(in srgb,var(--tone) 38%,var(--line))}.seg.done{stroke:var(--tone)}
+.center{position:absolute;inset:28%;display:grid;align-content:center;justify-items:center;white-space:nowrap}
+.count{font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.05em}.count span{color:var(--muted);font-size:.48em;font-weight:450}.cap{color:var(--muted);font-size:12px}
+
+/* 左欄的輔助資訊：補滿圓環下方的空白 */
+.extras{display:grid;gap:16px}.extras>section{padding-top:14px;border-top:1px solid var(--line)}
+.extras h2{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}.extras h2 span{color:var(--muted);font-size:13px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:10px}
+.week button{display:grid;justify-items:center;gap:3px;width:100%;padding:5px 0;border-radius:12px;color:var(--muted);font-size:12px;transition:background-color .12s}.week button:hover{background:var(--inset)}
+.week svg{width:26px;height:26px;stroke-width:3}.week .track{stroke:var(--line)}.week .fill{stroke:var(--accent)}.week .today{background:var(--accent-fill);color:var(--text)}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:10px 0 6px}.bars span{height:8px;border-radius:3px;background:color-mix(in srgb,var(--tone) 16%,var(--line))}.bars .on{background:var(--tone)}
+
+/* 清單：一次只展開一件，其他都是一行 */
+.row{position:relative;display:grid;grid-template-columns:52px 44px minmax(0,1fr);grid-auto-rows:minmax(48px,auto);align-items:center;align-content:start}
+.row>time{font-size:14px;color:var(--muted)}
+.row::before{content:'';position:absolute;left:73px;top:0;bottom:0;width:2px;background:var(--line)}.row:first-child::before{top:24px}.row:last-child::before{bottom:calc(100% - 24px)}
+.node{position:relative;display:grid;place-items:center;width:44px;height:44px}
+.node i{display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--edge);border-radius:50%;background:var(--surface);transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .12s var(--ease)}
+.node svg{width:14px;height:14px;stroke-width:2.6;stroke:var(--surface);opacity:0}
+button.node:hover i{border-color:var(--tone)}button.node:active i{transform:scale(.88)}
+.done .node i{background:var(--tone);border-color:var(--tone)}.done .node svg{opacity:1}
+.now .node i{border-color:var(--tone);background:radial-gradient(circle,var(--tone) 0 4px,var(--surface) 4.6px)}
+.name{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding-left:8px}.name small{font-size:13px;color:var(--muted)}.done .name{color:var(--muted)}
+.row.now{align-items:start}.row.now>time{padding-top:11px;color:var(--text)}
+/* 只供瀏覽的日子：用類別圖示代替勾選框 */
+.look .node i{width:32px;height:32px;border:0;color:var(--tone);background:var(--fill)}.look .node svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;opacity:1}
+.look.done .node i{color:var(--surface);background:var(--tone)}
+
+/* 「現在」卡片：整頁唯一用色塊強調的地方 */
+.card{position:relative;isolation:isolate;overflow:hidden;margin:4px 0 6px 8px;padding:16px 18px 18px;border:1px solid color-mix(in srgb,var(--tone) 24%,var(--fill));border-radius:22px;background:var(--fill)}
+.card::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 84% 12%,color-mix(in srgb,var(--tone) 23%,transparent),transparent 74%);opacity:.25}
+.tag{font-size:13px;color:var(--tone)}.card h3{margin-top:2px;font-size:clamp(20px,2.3vw,24px);line-height:1.4}.detail{font-size:14px;color:var(--muted)}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;padding:10px 28px;border-radius:99px;background:var(--tone);color:var(--surface);font-size:15px;transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.go:hover{box-shadow:0 4px 14px color-mix(in srgb,var(--tone) 30%,transparent)}.go:active{transform:scale(.98)}
+.finish{display:flex;align-items:center;gap:16px;margin-top:14px;padding:20px 22px;border-radius:22px;background:var(--fill)}.finish h3{font-size:22px}.finish p{color:var(--muted);font-size:14px}.finish svg{flex:none;width:36px;height:36px;color:var(--tone)}
+
+/* 總覽：數字在上、圖形在下，圓環裡不放字 */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;align-items:center}.cal>span{text-align:center;color:var(--muted);font-size:13px}
+.cal button{position:relative;display:grid;place-items:center;align-content:center;gap:3px;height:64px;border-radius:16px;transition:background-color .12s}.cal button:hover{background:var(--inset)}
+.cal b{display:grid;place-items:center;min-width:22px;height:22px;padding-inline:3px;border-radius:99px;font-size:14px;line-height:1;font-weight:500}
+.cal svg{width:28px;height:28px;stroke-width:6}.cal circle{stroke:color-mix(in srgb,var(--tone) 40%,var(--surface))}.cal .full{stroke:var(--tone)}.cal .missed{stroke:var(--line)}
+.cal .today b{background:var(--accent);color:var(--on-accent)}.cal [aria-pressed=true]{background:var(--accent-fill);box-shadow:inset 0 0 0 1.5px var(--accent)}
+/* 連續的一段日子畫成一條色帶 */
+.cal .band{height:40px;border-radius:0;background:var(--clay-fill);color:var(--clay);box-shadow:none}.cal .from{border-radius:99px 0 0 99px}.cal .to{border-radius:0 99px 99px 0}.cal .from.to{border-radius:99px}
+.cal .band b{min-width:28px;height:28px}.cal .band[aria-pressed=true] b{background:var(--clay);color:var(--surface)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.legend li{display:inline-flex;align-items:center;gap:5px}.legend svg{width:18px;height:18px;color:var(--tone)}.legend i{width:22px;height:12px;border-radius:99px;background:var(--clay-fill)}
+.pick h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-bottom:14px;font-size:26px}.pick h2 small{font-size:14px;color:var(--muted)}
+
+/* 手機：重新取捨，不是縮小 */
+@media(min-width:761px){.m-only{display:none!important}}
+@media(max-width:760px){
+  .bar,main{padding-inline:20px}.bar{min-height:64px}main{position:relative;padding-top:20px}
+  .tabs{order:-1;width:100%}.tabs button{flex:1}h1{font-size:36px}
+  /* 拿掉外框，只有「現在」是一張卡 */
+  .panel,.panel.even{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:30px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+  /* 圓環縮到標題旁，只留一個數字；左欄只留「這週」，排到清單後面 */
+  .side{display:contents}.dial{position:absolute;top:88px;right:20px;width:92px}.seg{stroke-width:10}.center{inset:20%}.count{font-size:32px}.count span{display:none}.cap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .extras{order:2}.extras>section+section{display:none}.extras h2{font-size:15px}.week button{font-size:13px}.week svg{width:30px;height:30px}
+  /* 字和行距加大，做完的收成一行 */
+  .row{grid-auto-rows:minmax(56px,auto)}.row::before{display:none}.row>time{font-size:15px}.name{font-size:17px}
+  .fold .row.done{height:0;overflow:clip;visibility:hidden}
+  .folded{display:flex;align-items:center;width:100%;min-height:48px;margin-bottom:12px;color:var(--muted);font-size:14px}.folded span{margin-left:10px}
+  .folded i{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--bg);border-radius:50%;color:var(--surface);background:var(--tone)}.folded i+i{margin-left:-8px}.folded i svg{width:15px;height:15px;stroke-width:2}
+  .folded>svg{width:20px;height:20px;margin-left:auto;transition:transform .25s var(--ease)}.folded[aria-expanded=true]>svg{transform:rotate(180deg)}
+  .row.now{grid-template-columns:minmax(0,1fr)}.row.now>:is(time,.node){display:none}.card{margin:0 0 14px;padding:20px}.card h3{font-size:25px}.go{width:100%;min-height:52px;font-size:16px}
+  /* 總覽只留數字，圓環換成一條短線 */
+  .cal{row-gap:6px}.cal button{height:50px;border-radius:14px}.cal svg{display:none}.cal b{min-width:30px;height:30px;font-size:17px}.cal .band{height:44px}
+  .did{position:absolute;bottom:3px;width:18px;height:3px;overflow:hidden;border-radius:9px;background:var(--line)}.did i{display:block;height:100%;border-radius:9px;background:var(--accent)}
+  .legend{margin-top:14px;padding-top:0;border:0}.legend li:not(.keep){display:none}
+  .pick{padding-top:24px;border-top:1px solid var(--line)}
+}
+
+/* 動畫：預設就有，跟隨系統的「減少動態效果」 */
+.ticks{animation:spin 56s linear infinite}.card::before{animation:glow 8s ease-in-out infinite alternate}.now .node i{animation:pulse 2.4s ease-out infinite}body::before{animation:ripple 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes glow{to{opacity:.82}}@keyframes ripple{to{--ring:54px}}
+@keyframes pulse{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--tone) 40%,transparent)}70%,to{box-shadow:0 0 0 10px transparent}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <span class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9" pathLength="100" stroke-width="2.4" stroke-dasharray="78 22" transform="rotate(-90 14 14)"/></svg>小日子</span>
+  <button class="icon" id="theme" data-act="theme" aria-label="切換深淺色"></button>
+</div></header>
+<main id="app"></main>
+<p class="sr" id="live" aria-live="polite"></p>
+<script>
+const ICON = {
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', down: '<path d="m7 10 5 5 5-5"/>',
+  day: '<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="1 3.7"/>',
+  month: '<rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M8 3v4M16 3v4M4 10.5h16"/>',
+  stretch: '<circle cx="12" cy="4.5" r="1.8"/><path d="M4 9.5c3 1.3 5 1.5 8 1.5s5-.2 8-1.5M12 11v4.5L8.5 21M12 15.5l3.5 5.5"/>',
+  read: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Zm0 0v14"/>',
+  walk: '<path d="M12 21V9.5M12 13.5l3-2.5M12 15.500c-3.600 0-6.200-2.300-6.200-5.400C5.800 6.700 8.400 3 12 3s6.200 3.700 6.200 7.100c0 3.100-2.600 5.400-6.200 5.400Z"/>',
+  journal: '<path d="m5 19 1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L9 18l-4 1ZM14.500 6.500l3 3"/>',
+  trip: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/>',
+  moon: '<path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500Z"/>',
+};
+// 假資料：2030 年 3 月，1 日是星期五，今天是 13 日（三），21 到 24 日旅行
+const ITEMS = [
+  { id: 'stretch', name: '伸展', tone: 'clay', when: '07:00', detail: '跟著影片做 · 10 分', days: [0, 1, 2, 3, 4, 5, 6] },
+  { id: 'read', name: '閱讀', tone: 'teal', when: '10:00', detail: '看一章 · 30 分', days: [0, 1, 2, 3, 4] },
+  { id: 'walk', name: '散步', tone: 'accent', when: '17:00', detail: '繞公園一圈 · 20 分', days: [0, 2, 4] },
+  { id: 'journal', name: '寫日記', tone: 'violet', when: '21:00', detail: '寫三行就好', days: [0, 1, 2, 3, 4, 5, 6] },
+];
+const TODAY = 13, DAYS = 31, FIRST = 4, TRIP = [21, 24], NAMES = [...'一二三四五六日'];
+const state = { view: 'today', pick: TODAY, done: new Set(['stretch']), showDone: false };
+
+const $ = id => document.getElementById(id);
+const svg = (body, box = '0 0 24 24') => `<svg viewBox="${box}" aria-hidden="true">${body}</svg>`;
+const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const weekday = day => (day - 1 + FIRST) % 7;
+const onTrip = day => day >= TRIP[0] && day <= TRIP[1];
+const plan = day => onTrip(day) ? [] : ITEMS.filter(item => item.days.includes(weekday(day)));
+const isDone = (day, item) => day === TODAY ? state.done.has(item.id) : day < TODAY && !(weekday(day) === 2 && item.id === 'walk');
+const doneCount = day => plan(day).filter(item => isDone(day, item)).length;
+const share = day => plan(day).length ? doneCount(day) / plan(day).length : 0;
+const current = () => plan(TODAY).find(item => !state.done.has(item.id));
+const away = day => ({ 0: '今天', 1: '明天', '-1': '昨天' })[day - TODAY] ?? `${Math.abs(day - TODAY)} 天${day > TODAY ? '後' : '前'}`;
+/** 圓環是裝飾，螢幕報讀器靠這段文字得到同樣的資訊。 */
+const label = day => `3月${day}日 星期${NAMES[weekday(day)]}，${onTrip(day) ? '旅行' : day > TODAY ? `${plan(day).length} 件事` : `完成 ${doneCount(day)} / ${plan(day).length}`}`;
+
+const ring = value => svg(`<circle class="track" cx="13" cy="13" r="10"/>${value ? `<circle class="fill" cx="13" cy="13" r="10" pathLength="100" stroke-dasharray="${value * 100} 100" transform="rotate(-90 13 13)"/>` : ''}`, '0 0 26 26');
+/** 每個類別固定在圓環的同一段，缺哪一段就是那天沒有那件事。 */
+const slots = day => svg(`<g transform="rotate(-90 22 22)">${ITEMS.map((item, i) => plan(day).includes(item) ? `<circle data-tone="${item.tone}" class="${isDone(day, item) ? 'full' : day < TODAY ? 'missed' : ''}" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="${100 / ITEMS.length - 7} 100" stroke-dashoffset="${-(i * 100 / ITEMS.length + 3.5)}"/>` : '').join('')}</g>`, '0 0 44 44');
+
+const intro = (small, title) => `<div class="intro"><div><p>${small}</p><h1>${title}</h1></div><div class="tabs" role="group" aria-label="檢視">${[['today', '今天', 'day'], ['month', '整月', 'month']].map(([id, name, icon]) => `<button data-act="view:${id}" aria-pressed="${state.view === id}">${svg(ICON[icon])}${name}</button>`).join('')}</div></div>`;
+
+function row(item, open) {
+  const done = state.done.has(item.id), now = item === open;
+  return `<li class="row ${done ? 'done' : ''} ${now ? 'now' : ''}" data-tone="${item.tone}" data-row="${item.id}" ${now ? 'aria-current="step"' : ''}><time class="num">${item.when}</time>
+    <button class="node" data-act="toggle:${item.id}" aria-pressed="${done}" aria-label="完成${item.name}"><i>${svg(ICON.check)}</i></button>
+    ${now ? `<div class="card"><p class="tag">現在</p><h3>${item.name}</h3><p class="detail">${item.detail}</p><button class="go" data-act="finish:${item.id}">完成</button></div>` : `<p class="name">${item.name}</p>`}</li>`;
+}
+function todayView() {
+  const items = plan(TODAY), open = current(), size = 100 / items.length, monday = TODAY - weekday(TODAY), finished = items.filter(item => state.done.has(item.id));
+  return `${intro(`3月${TODAY}日 星期${NAMES[weekday(TODAY)]}`, '今天')}
+    <section class="panel ${open && !state.showDone ? 'fold' : ''}" aria-label="今天">
+      <div class="side">
+        <div class="dial">${svg(`<circle class="ticks" cx="120" cy="120" r="108" pathLength="48"/><g transform="rotate(-90 120 120)">${items.map((item, i) => `<circle data-tone="${item.tone}" class="seg ${state.done.has(item.id) ? 'done' : item === open ? 'now' : ''}" cx="120" cy="120" r="88" pathLength="100" stroke-dasharray="${size - 5} 100" stroke-dashoffset="${-(i * size + 2.5)}"/>`).join('')}</g>`, '0 0 240 240')}
+          <p class="center"><span class="count num">${finished.length} <span>/ ${items.length}</span></span><span class="cap">今日完成</span></p></div>
+        <div class="extras">
+          <section><h2>這週</h2><ol class="week">${NAMES.map((name, i) => `<li><button data-act="open:${monday + i}" class="${monday + i === TODAY ? 'today' : ''}" aria-label="${label(monday + i)}">${ring(share(monday + i))}${name}</button></li>`).join('')}</ol></section>
+          <section data-tone="teal"><h2>這個月的書<span class="num">3 / 8 章</span></h2><div class="bars" aria-hidden="true">${[...Array(8)].map((_, i) => `<span class="${i < 3 ? 'on' : ''}"></span>`).join('')}</div></section>
+        </div></div>
+      <div>${finished.length && open ? `<button class="folded m-only" data-act="fold" aria-expanded="${state.showDone}">${finished.map(item => `<i data-tone="${item.tone}">${svg(ICON[item.id])}</i>`).join('')}<span>做完 ${finished.length} 件</span>${svg(ICON.down)}</button>` : ''}
+        <ol>${items.map(item => row(item, open)).join('')}</ol>${open ? '' : `<div class="finish" data-tone="accent"><div><h3>今天都完成了</h3><p>明天 ${plan(TODAY + 1).length} 件事</p></div></div>`}</div>
+    </section>`;
+}
+function monthView() {
+  const { pick } = state, cells = Array.from({ length: DAYS }, (_, i) => {
+    const day = i + 1, wd = weekday(day), trip = onTrip(day);
+    return `<button data-act="pick:${day}" class="${trip ? `band ${day === TRIP[0] || wd === 0 ? 'from' : ''} ${day === TRIP[1] || wd === 6 ? 'to' : ''}` : ''} ${day === TODAY ? 'today' : ''}" ${day === 1 ? `style="grid-column-start:${FIRST + 1}"` : ''} aria-pressed="${day === pick}" tabindex="${day === pick ? 0 : -1}" aria-label="${label(day)}"><b class="num">${day}</b>${trip ? '' : `${slots(day)}${day <= TODAY ? `<span class="did m-only"><i style="width:${share(day) * 100}%"></i></span>` : ''}`}</button>`;
+  }).join('');
+  const detail = onTrip(pick) ? `<div class="finish" data-tone="clay">${svg(ICON.trip)}<div><h3>旅行</h3><p>3/${TRIP[1] + 1} 恢復</p></div></div>`
+    : `<ol>${plan(pick).map(item => `<li class="row look ${isDone(pick, item) ? 'done' : ''}" data-tone="${item.tone}"><time class="num">${item.when}</time><span class="node"><i>${svg(ICON[item.id])}</i></span><p class="name">${item.name}<small>${item.detail.split(' · ').at(-1)}</small></p></li>`).join('')}</ol>`;
+  return `${intro('<span class="num">2030</span>', '3 月')}
+    <section class="panel even" aria-label="整月"><div>
+      <div class="cal">${NAMES.map(name => `<span>${name}</span>`).join('')}${cells}</div>
+      <ul class="legend" aria-label="圖例">${ITEMS.map(item => `<li data-tone="${item.tone}">${svg(ICON[item.id])}${item.name}</li>`).join('')}<li class="keep"><i></i>旅行</li></ul></div>
+      <div class="pick"><h2>3月${pick}日<small>星期${NAMES[weekday(pick)]} · ${away(pick)}</small></h2>${detail}</div>
+    </section>`;
+}
+const render = () => { $('app').innerHTML = state.view === 'today' ? todayView() : monthView(); };
+
+/** 先記下每一列的高度，重畫後只替高度有變的列補動畫。其他列是被推開的，所以不會互相蓋住，也不會浮到頁首上面。 */
+function update(change, say = '') {
+  const heights = new Map([...document.querySelectorAll('[data-row]')].map(el => [el.dataset.row, el.offsetHeight]));
+  const { view } = state, act = document.activeElement?.dataset?.act;
+  change(); render(); $('live').textContent = say;
+  if (act) (document.querySelector(`[data-act="${act}"]`) ?? document.querySelector('.now .go'))?.focus({ preventScroll: true });
+  if (view !== state.view) scrollTo({ top: 0, behavior: still() ? 'auto' : 'smooth' });
+  if (still()) return;
+  if (view !== state.view) { $('app').animate([{ opacity: .2 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' }); return; }
+  for (const el of document.querySelectorAll('[data-row]')) {
+    const from = heights.get(el.dataset.row), to = el.offsetHeight;
+    if (from === undefined || from === to) continue;
+    el.animate([{ height: `${from}px`, overflow: 'clip' }, { height: `${to}px`, overflow: 'clip' }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
+    el.querySelector('.card')?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+  }
+}
+function pick(day) {
+  update(() => { state.pick = day; });
+  const panel = document.querySelector('.pick'), { top } = panel.getBoundingClientRect();
+  if (!still()) panel.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+  // 手機上細節在月曆下面：帶到看得見的位置，月曆仍留一部分在畫面上
+  if (top > innerHeight * .65) scrollBy({ top: top - innerHeight * .5, behavior: still() ? 'auto' : 'smooth' });
+}
+function theme(name) { document.documentElement.dataset.theme = name; $('theme').innerHTML = svg(name === 'dark' ? ICON.sun : ICON.moon); }
+
+const ACT = {
+  view: id => update(() => { state.view = id; state.pick = TODAY; }),
+  open: day => update(() => { state.view = 'month'; state.pick = Number(day); }),
+  pick: day => pick(Number(day)),
+  toggle: id => update(() => { state.done.has(id) ? state.done.delete(id) : state.done.add(id); }),
+  finish: id => update(() => state.done.add(id), '完成'),
+  fold: () => update(() => { state.showDone = !state.showDone; }),
+  theme: () => theme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'), // 正式使用時把選擇存進 localStorage
+};
+document.addEventListener('click', event => {
+  const [act, value] = event.target.closest('[data-act]')?.dataset.act.split(':') ?? [];
+  ACT[act]?.(value);
+});
+document.addEventListener('keydown', event => {
+  const [act, value] = event.target.dataset?.act?.split(':') ?? [], step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
+  if (act !== 'pick' || !step) return;
+  event.preventDefault();
+  const day = Number(value) + step;
+  if (day >= 1 && day <= DAYS) { pick(day); document.querySelector(`[data-act="pick:${day}"]`).focus({ preventScroll: true }); }
+});
+theme(matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+render();
+</script>
+</body>
+</html>
